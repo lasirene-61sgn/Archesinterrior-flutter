@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1046956247350",
+    "project_id": "archies-interior-mall",
+    "storage_bucket": "archies-interior-mall.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1046956247350:android:2512c9768dd5337dd80b97",
+        "android_client_info": {
+          "package_name": "com.lasireneexim.archies_user"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4m1r4NkZsb9XRFKL8EuVugRp2WCtfsnA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
