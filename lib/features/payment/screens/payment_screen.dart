@@ -17,6 +17,7 @@ import 'package:Archies_user/helper/custom_snackbar_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 
 class PaymentScreen extends StatefulWidget {
@@ -50,7 +51,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
     final settings = InAppBrowserClassSettings(
       browserSettings: InAppBrowserSettings(hideUrlBar: false),
-      webViewSettings: InAppWebViewSettings(javaScriptEnabled: true, isInspectable: kDebugMode),
+      webViewSettings: InAppWebViewSettings(
+        javaScriptEnabled: true, 
+        isInspectable: kDebugMode,
+        useShouldOverrideUrlLoading: true,
+        userAgent: "Mozilla/5.0 (Linux; Android 10; Mobile; rv:83.0) Gecko/83.0 Firefox/83.0",
+      ),
     );
 
 
@@ -190,6 +196,25 @@ class MyInAppBrowser extends InAppBrowser {
     if (kDebugMode) {
       print("\n\nOverride ${navigationAction.request.url}\n\n");
     }
+    
+    var uri = navigationAction.request.url;
+    if (uri != null) {
+      String urlString = uri.toString();
+      if (urlString.startsWith('upi:') || urlString.startsWith('tez:') || urlString.startsWith('intent:') || urlString.startsWith('gpay:') || urlString.startsWith('phonepe:') || urlString.startsWith('paytm:')) {
+        try {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } catch (e) {
+          if (kDebugMode) {
+            print('Could not launch $uri: $e');
+          }
+          if (context.mounted) {
+            showCustomSnackBar('App not installed', context);
+          }
+        }
+        return NavigationActionPolicy.CANCEL;
+      }
+    }
+
     return NavigationActionPolicy.ALLOW;
   }
 
